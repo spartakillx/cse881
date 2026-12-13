@@ -39,41 +39,9 @@ and test whether a team's role mix predicts winning. It is delivered as an inter
 - **Extreme values:** z-scores are capped at ±4 so a rate with a tiny denominator cannot dominate distances.
 - **Traded players** appear as one row under their last team and are left out of team-level analysis.
 
-## Run locally
-
-```bash
-pip install -r requirements.txt
-streamlit run Home.py
-```
-
-## Rebuild the data and roles
-
-```bash
-python scripts/build_dataset.py   # data/raw/ -> data/player_seasons.csv
-python scripts/fit_roles.py       # -> data/roles.csv, data/role_centers.csv, data/model_selection.csv
-```
-
-## Deploy on Streamlit Community Cloud
-
-1. Push this folder to a GitHub repository.
-2. On <https://share.streamlit.io>, click **Create app**, choose the repository and branch.
-3. Set **Main file path** to `Home.py` and deploy. All data is bundled; no API keys are needed.
-
 ## Data source
 
 Regular-season player statistics from NBA.com (LeagueDashPlayerStats base and advanced, and 12 LeagueDashPtStats
 tracking tables), 2015-16 to 2025-26, retrieved with the `nba_api` client and published in the GitHub repository
 [gamerOZZY/StatToStars_ML](https://github.com/gamerOZZY/StatToStars_ML). Raw files are in `data/raw/`.
 
-## Project structure
-
-```
-Home.py                  landing page: question, findings, roadmap
-pages/                   seven analysis pages
-features.py              feature list and standardization rules
-common.py                data loading, role names and colours, team table
-scripts/build_dataset.py merges raw tables into one player-season table
-scripts/fit_roles.py     k-means role discovery and model selection
-data/                    processed data and saved role assignments
-data/raw/                original NBA.com tables, one folder per season
-```
